@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Archive: The Worn-out Pages</title>
+    <!-- 구글 폰트 임포트: 손글씨 느낌과 타자기 느낌 -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Nanum+Myeongjo:wght@400;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --paper-color: #fdf6e3;
+            --paper-shadow: #d4c5a9;
+            --text-color: #2b2b2b;
+            --accent-red: #8a1c1c;
+            --accent-blue: #2c3e50;
+            --accent-gold: #806000;
+            --bg-wood: #2c241b;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--bg-wood);
+            background-image: repeating-linear-gradient(45deg, #251e16 25%, transparent 25%, transparent 75%, #251e16 75%, #251e16), repeating-linear-gradient(45deg, #251e16 25%, #2c241b 25%, #2c241b 75%, #251e16 75%, #251e16);
+            background-position: 0 0, 10px 10px;
+            background-size: 20px 20px;
+            font-family: 'Cormorant Garamond', 'Nanum Myeongjo', serif;
+            color: var(--text-color);
+            line-height: 1.8;
+            padding: 40px 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .archive-title {
+            font-family: 'Cinzel', serif;
+            color: #e0d0b0;
+            font-size: 3rem;
+            margin-bottom: 40px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.8);
+            letter-spacing: 5px;
+            text-align: center;
+            border-bottom: 1px solid #e0d0b0;
+            padding-bottom: 10px;
+        }
+
+        /* 다이어리 페이지 공통 스타일 */
+        .page {
+            width: 100%;
+            max-width: 800px;
+            background-color: var(--paper-color);
+            padding: 60px 50px;
+            margin-bottom: 60px;
+            box-shadow: 
+                1px 1px 0 rgba(0,0,0,0.1),
+                5px 5px 15px rgba(0,0,0,0.5),
+                inset 0 0 60px rgba(165, 134, 88, 0.2); /* 낡은 종이 느낌 */
+            position: relative;
+            transform: rotate(-0.5deg);
+            transition: transform 0.3s ease;
+        }
+
+        .page:hover {
+            transform: rotate(0deg) scale(1.005);
+        }
+
+        /* 종이 질감 노이즈 효과 */
+        .page::before {
+            content: "";
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.05'/%3E%3C/svg%3E");
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        /* 챕터 타이틀 */
+        h1 {
+            font-family: 'Cinzel', serif;
+            font-size: 2.2rem;
+            text-align: center;
+            margin-bottom: 10px;
+            border-bottom: 2px double rgba(0,0,0,0.2);
+            padding-bottom: 15px;
+            position: relative;
+            z-index: 2;
+        }
+
+        h2 {
+            font-size: 1.4rem;
+            margin-top: 40px;
+            margin-bottom: 15px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            position: relative;
+            z-index: 2;
+        }
+
+        p {
+            font-size: 1.1rem;
+            margin-bottom: 20px;
+            text-align: justify;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* 대사 스타일 */
+        .dialogue {
+            display: block;
+            background: rgba(0,0,0,0.03);
+            padding: 10px 15px;
+            border-left: 3px solid #555;
+            font-style: italic;
+            margin: 20px 0;
+            font-family: 'Cormorant Garamond', serif;
+            color: #444;
+        }
+
+        /* 강조 구절 (독백 등) */
+        .thought {
+            font-style: italic;
+            color: #555;
+            display: block;
+            text-align: center;
+            margin: 20px 0;
+            font-weight: 600;
+        }
+
+        /* 캐릭터별 테마 */
+        
+        /* 1. 이자벨라: 붉은 얼룩, 립스틱 자국 느낌 */
+        .isabella {
+            border-left: 1px solid #d4c5a9;
+        }
+        .isabella h1 { color: var(--accent-red); border-color: var(--accent-red); }
+        .isabella h2 { color: var(--accent-red); }
+        .isabella .dialogue { border-left-color: var(--accent-red); background: rgba(138, 28, 28, 0.05); }
+        .stain-red {
+            position: absolute;
+            top: 40px; right: 40px;
+            width: 100px; height: 100px;
+            background: radial-gradient(circle, rgba(138,28,28,0.2) 0%, transparent 70%);
+            border-radius: 50%;
+            filter: blur(5px);
+            z-index: 0;
+            transform: rotate(15deg) scaleX(1.2);
+        }
+
+        /* 2. 리암: 푸른 눈물 자국, 차분함 */
+        .liam {
+            transform: rotate(0.8deg);
+            background-color: #f4f7f6; /* 약간 더 차가운 종이색 */
+        }
+        .liam h1 { color: var(--accent-blue); border-color: var(--accent-blue); }
+        .liam h2 { color: var(--accent-blue); }
+        .liam .dialogue { border-left-color: var(--accent-blue); background: rgba(44, 62, 80, 0.05); }
+        .stain-blue {
+            position: absolute;
+            bottom: 100px; left: 60px;
+            width: 80px; height: 80px;
+            background: radial-gradient(circle, rgba(44, 62, 80, 0.15) 0%, transparent 70%);
+            border-radius: 50%;
+            filter: blur(8px);
+            z-index: 0;
+        }
+
+        /* 3. 제이든: 그을린 자국, 금박, 퇴폐 */
+        .jaden {
+            transform: rotate(-1deg);
+            background-color: #fcf8e3;
+        }
+        .jaden h1 { color: var(--accent-gold); border-color: var(--accent-gold); }
+        .jaden h2 { color: var(--accent-gold); }
+        .jaden .dialogue { border-left-color: var(--accent-gold); background: rgba(128, 96, 0, 0.05); }
+        .burn-mark {
+            position: absolute;
+            bottom: -20px; right: -20px;
+            width: 150px; height: 150px;
+            background: radial-gradient(circle, rgba(0,0,0,0.6) 0%, transparent 70%);
+            filter: blur(10px);
+            z-index: 0;
+            opacity: 0.4;
+        }
+
+        /* 모바일 대응 */
+        @media (max-width: 768px) {
+            .page { padding: 40px 25px; }
+            h1 { font-size: 1.8rem; }
+            h2 { font-size: 1.2rem; }
+            .archive-title { font-size: 2rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <h1 class="archive-title">ARCHIVE: The Worn-out Pages</h1>
+
+    <!-- ISABELLA'S PAGE -->
+    <section class="page isabella">
+        <div class="stain-red"></div> <!-- 립스틱 얼룩 효과 -->
+        <h1>Story of Isabella:<br>The Red Nightmare & The Black Swan</h1>
+
+        <h2>1. 붉은 머리의 광대 (The Clown in Red)</h2>
+        <p>코끝을 찌르는 암모니아 냄새. 이자벨라에게 10대는 그 역겨운 화학 약품의 냄새로 기억된다.</p>
+        <p>매주 금요일, 그녀는 미용 의자에 앉아 눈물을 삼켰다. 그녀의 본래 머리카락은 밤하늘처럼 짙고 아름다운 흑발이었지만, &lt;Sunny Side Up&gt;의 제작진은 그것을 용납하지 않았다. 그들이 원하는 건 촌스럽고, 우스꽝스럽고, 백치미 넘치는 빨간 머리의 '시에나'였다.</p>
+        <div class="dialogue">"이자벨라, 표정이 왜 그래? 넌 웃겨야 해. 시청자들은 네가 망가지는 걸 좋아한다고."</div>
+        <p>감독의 고함이 들리면 그녀는 반사적으로 입꼬리를 찢어지게 올렸다. 헐렁하고 색감이 조잡한 티셔츠, 주근깨 분장, 그리고 그 끔찍한 붉은 머리. 거울 속에는 이자벨라 몬토야가 없었다. 그저 전 미국이 비웃으며 사랑하는 광대, 시에나만이 존재했다.</p>
+        <p>카메라가 꺼진 뒤에도 그녀는 '시에나'여야 했다. 대중의 환상을 깰 수 없다는 명목하에, 그녀는 현실에서도 촌스러운 옷을 입고 멍청한 척 연기해야 했다. 자아는 서서히 갉아먹혔고, 그 빈자리는 자기혐오로 채워졌다.</p>
+
+        <h2>2. 물속의 두 아이 (Drowning Together)</h2>
+        <p>그 지옥 같은 세트장 뒤편, 유일한 도피처는 리암 터너였다.</p>
+        <p>극 중 남자친구였던 '올리버'. 처음엔 그저 배역에 몰입하기 위한 가짜 연애였다. 하지만 어른들의 욕망으로 점철된 할리우드에서, 서로의 상처를 핥아줄 수 있는 건 어린 그들뿐이었다.</p>
+        <p>촬영이 끝나고 모두가 퇴근한 텅 빈 세트장. 리암은 붉은 염색약 때문에 짓무른 이자벨라의 두피에 조심스럽게 약을 발라주곤 했다.</p>
+        <div class="dialogue">Liam｜"It hurts, doesn't it? Just hold on a little longer, Bella." (아프지? 조금만 참아, 벨라.)</div>
+        <p>그의 파란 눈동자는 다정했고, 또 깊은 우물을 닮아 있었다. 그 우울한 다정함이 좋았다. 세상이 온통 거짓말투성이일 때, 리암의 우울만이 유일한 진실 같았으니까. 그들은 서로를 껴안고 거센 파도를 견뎠다. 둘이라면 숨을 쉴 수 있을 것 같았다. 그때는, 그게 사랑인 줄 알았다.</p>
+
+        <h2>3. 탈피 (Molting)</h2>
+        <p>2024년, 장장 6년에 걸친 시트콤이 종영했다. '시에나'는 끝났다. 하지만 대중의 뇌리에는 여전히 촌스러운 빨간 머리의 뚱한 표정이 박제되어 있었다.</p>
+        <p>이자벨라는 거울을 볼 때마다 구역질을 느꼈다. 그녀는 자신의 몸에 남은 '시에나'의 흔적을 모조리 도려내기로 결심했다.</p>
+        <p>가슴에 실리콘을 넣어 볼륨을 키웠고, 피부를 태닝해 건강하고 관능적인 라틴계 미녀의 색을 입혔다. 그리고 무엇보다, 지긋지긋한 붉은 물을 빼고 본연의 흑발을 되찾았다. 더 이상 헐렁한 티셔츠는 없었다. 터질 듯한 명품 드레스와 하이힐이 그녀의 갑옷이 되었다.</p>
+        <p>그녀는 완벽하게 달라졌다. 세상은 환호했다. 하지만 단 한 사람, 리암만이 여전히 과거에 머물러 있었다.</p>
+
+        <h2>4. 닻과 족쇄 (Anchor or Shackle)</h2>
+        <p>리암은 변하지 않았다. 여전히 다정했고, 여전히 우울했다. 그는 이자벨라가 가장 혐오하는 과거의 기억을 공유하는 유일한 증인이었다.</p>
+        <p>그가 기타를 치며 나직하게 노래를 부를 때면, 이자벨라는 다시 그 좁은 세트장 구석으로 끌려가는 기분을 느꼈다. 그의 우울은 전염병 같았다. 이제 겨우 물 위로 고개를 내밀고 숨을 쉬려는데, 리암이라는 무거운 닻이 발목을 잡고 심연으로 끌어내리는 것만 같았다.</p>
+        <span class="thought">‘너랑 있으면 내가 다시 시에나가 되는 것 같아.’</span>
+        <p>그녀는 깨달았다. 리암은 안식처가 아니라, 족쇄였다. 내가 살기 위해서는 그를 잘라내야 했다.</p>
+
+        <h2>5. 합리화 (Rationalization)</h2>
+        <p>이별은 잔인했다. 리암은 영문을 모른 채 상처받은 눈으로 그녀를 바라보았지만, 이자벨라는 차라리 그 눈빛을 외면했다. 그리고 끊임없이 되뇌었다.</p>
+        <span class="thought">‘내가 나쁜 게 아니야. 네가 너무 우울해서 그래. 네가 날 숨 막히게 했잖아.’</span>
+        <p>죄책감이 고개를 들 때마다 그녀는 더 화려한 파티를 열고, 더 비싼 옷을 샀다. 제이든 로스라는, 리암과는 정반대의 위험하고 자극적인 남자와 손을 잡은 것도 그 때문이었다. 리암의 그 축축하고 무거운 순애보를 잊기 위해.</p>
+        <p>지금 이자벨라 몬토야는 최고의 팝 디바다.<br>하지만 화려한 조명 아래서도 그녀는 가끔 생각한다. 자신을 버린 건 내가 아니라, 나를 망가뜨리던 너였다고.</p>
+        <div class="dialogue">Isabella｜"I didn't abandon you, Liam. You were drowning me." (난 널 버린 게 아니야, 리암. 네가 날 익사시키고 있었던 거지.)</div>
+        <p>그녀는 오늘도 거울 속의 완벽한 자신을 보며, 그 거짓말을 진실로 덧칠한다.</p>
+    </section>
+
+    <!-- LIAM'S PAGE -->
+    <section class="page liam">
+        <div class="stain-blue"></div> <!-- 눈물 자국 효과 -->
+        <h1>Story of Liam:<br>The Blue Shadow & The Silent Echo</h1>
+
+        <h2>1. 유리 진열장 속의 아이 (The Boy in the Display Case)</h2>
+        <p>리암 터너의 비극은 그가 지나치게 '착한 아이'라는 데서 시작되었다.<br>그의 가정은 평범하고 온화했다. 부모는 그를 사랑했다. 다만, 그 사랑에는 과시욕이라는 꼬리표가 붙어 있었다.</p>
+        <p>신은 리암에게 숨 막힐 듯한 미모와 큰 키, 명석한 두뇌를 주었지만, 정작 리암이 원한 건 투명 망토였다. 그는 남들의 시선을 받는 것이 끔찍이도 싫었다. 그저 방구석에서 책을 읽고, 기타를 튕기며 평범하게 묻어가길 원했다. 하지만 부모는 아들을 세상이라는 진열장에 전시하고 싶어 했다.</p>
+        <div class="dialogue">"리암, 넌 특별해. 그 재능을 썩히는 건 죄악이란다."</div>
+        <p>부모의 기대에 찬 눈빛을 외면하기에 리암은 너무나 유약하고 다정했다. 그는 거절하는 법을 배우지 못했다. 그렇게 떠밀리듯 선 곳이 카메라 앞, &lt;Sunny Side Up&gt;의 촬영장이었다.</p>
+
+        <h2>2. 가면 무도회 (Masquerade of 'Oliver')</h2>
+        <p>전 미국이 사랑한 하트스롭(Heartthrob), '올리버'.<br>안경을 벗으면 숨겨진 남성미가 폭발하는, 전형적이지만 거부할 수 없는 매력의 알파 메일. 리암은 그 가면을 쓰고 살아야 했다.</p>
+        <p>사람들은 화면 속 올리버에게 열광했지만, 리암은 카메라가 돌아가는 순간마다 발가벗겨지는 수치심을 느꼈다. 컷 소리가 나면 그는 화장실로 달려가 헛구역질을 했다. 내가 아닌 나로 사는 삶. 어른들의 욕망에 맞춰 춤추는 꼭두각시.</p>
+        <p>촬영장의 공기는 늘 무거웠다. 이자벨라가 붉은 가발 아래서 자아를 짓밟힐 때, 리암 역시 '완벽한 소년'이라는 감옥 안에서 서서히 질식해가고 있었다. 그의 내면에 파란 곰팡이처럼 우울이 피어오르기 시작한 건 그때부터였다.</p>
+
+        <h2>3. 유일한 구원 (My Only Reality)</h2>
+        <p>거짓으로 점철된 그 세계에서 유일한 '진짜'는 이자벨라였다.</p>
+        <p>대본상의 연인. 비즈니스 커플. 세상은 그들의 관계를 그렇게 정의했지만, 리암에게 이자벨라는 세상 그 자체였다. 그녀가 촌스러운 시에나의 분장을 하고 있든, 억지로 웃음을 팔고 있든 상관없었다.</p>
+        <div class="dialogue">Liam｜"You are the only real thing here, Bella. I love you." (여기서 진짜인 건 너뿐이야, 벨라. 사랑해.)</div>
+        <p>리암은 그녀의 상처를 알기에 더 깊이 사랑했다. 그녀가 무너질 때마다 묵묵히 어깨를 내어주었고, 그녀의 짜증과 히스테리를 모두 받아내며 자신의 우울을 꾹꾹 눌러 담았다. 내가 너를 사랑하니까, 내가 너를 지키면 우리는 괜찮을 거라고 믿었다. 올리버로서도, 리암으로서도, 그는 언제나 그녀를 향해 있었다.</p>
+
+        <h2>4. 엇갈린 궤도 (Orbit Out of Sync)</h2>
+        <p>시트콤이 끝나고 이자벨라는 변했다.<br>그녀는 붉은 머리를 잘라내고, 가슴을 수술하고, 화려한 백조가 되어 날아올랐다. 리암은 그런 그녀가 낯설지 않았다. 오히려 그녀가 원하던 모습을 되찾아가는 과정을 진심으로 응원했다.</p>
+        <p>하지만 그녀는 리암을 견디지 못했다.</p>
+        <div class="dialogue">"네 눈을 보면 숨이 막혀. 우울해서 미칠 것 같아."</div>
+        <p>그녀의 이별 통보는 날카로운 비수였다. 리암은 반박하지 못했다. 그녀가 화려한 빛을 쫓아 수면 위로 올라갈 때, 자신은 발목에 매달린 무거운 추처럼 가라앉고 있었으니까. 그녀의 행복을 위해 자신이 사라져 줘야 한다는 논리는 너무나 잔인하게도 리암을 설득시켰다.</p>
+
+        <h2>5. 거대해진 그림자 (The Giant Blue)</h2>
+        <p>리암은 그녀를 놓아주었다. 하지만 마음에서 지우지는 못했다.<br>그녀가 떠난 자리에 남은 건, 이제는 걷잡을 수 없이 거대해진 우울뿐이었다.</p>
+        <p>그는 그 우울을 씹어 삼켜 노래를 만들었다. 이별 후 발표한 &lt;BAD&gt;가 빌보드를 강타하고, 그를 세계적인 팝스타로 만들었지만, 리암은 여전히 공허하다.</p>
+        <p>화려한 무대 뒤, 그는 습관처럼 휴대폰을 켜 이자벨라의 SNS를 훔쳐본다. 제이든 로스의 옆에서 위태롭게 웃고 있는 그녀를 보며, 그는 생각한다. 너를 망가뜨린 게 나의 우울이었다면, 나는 평생 이 우울 속에 갇혀 있어도 좋다고.</p>
+        <div class="dialogue">Liam｜"I'm still here, waiting in the dark where you left me." (난 여전히 여기 있어, 네가 날 버리고 간 그 어둠 속에서 기다리면서.)</div>
+        <p>착한 아이 리암은 오늘도 다정한 얼굴로 무대에 오른다. 속은 텅 비어버린 채, 오직 단 한 사람만이 들어주길 바라는 슬픈 노래를 부르기 위해서.</p>
+    </section>
+
+    <!-- JADEN'S PAGE -->
+    <section class="page jaden">
+        <div class="burn-mark"></div> <!-- 그을린 자국 효과 -->
+        <h1>Story of Jaden:<br>The Gilded Rot & The Crying Child</h1>
+
+        <h2>1. 황금 감옥의 제왕 (The King of the Golden Cage)</h2>
+        <p>제이든 로스에게 아버지는 부모가 아니라 '주인'이었다.<br>로스 미디어 그룹의 회장. 그는 세상을 거대한 장부로, 사람을 자산과 부채로 분류하는 남자였다.</p>
+        <div class="dialogue">"제이든, 기억해라. 사랑은 가장 비효율적인 투자다. 감정은 돈이 되지 않아."</div>
+        <p>아버지는 갓 걸음마를 뗀 아들에게 장난감 대신 수표를 쥐여주며 가르쳤다. 쾌락은 돈으로 살 수 있지만, 사랑은 약점만 남긴다는 것. 제이든은 그 차가운 철학을 뼈에 새기며 자랐다. 그에게 세상은 거대한 거래소였고, 인간관계는 철저한 손익 계산서였다.</p>
+
+        <h2>2. 말라죽은 꽃 (The Withered Flower)</h2>
+        <p>어머니는 그 계산서에서 유일하게 '오답'인 존재였다.<br>정략결혼으로 팔려 온 여자였지만, 그녀는 어리석게도 남편을 진심으로 사랑했다. 아버지가 다른 여자들과 뒹굴며 밤을 지새울 때도, 그녀는 창가에 앉아 그가 돌아오기만을 기다렸다.</p>
+        <p>제이든은 그 모습을 지켜보며 자랐다. 어머니는 아름다웠지만, 물을 주지 않은 화초처럼 서서히 말라 비틀어져 갔다. 결국 그녀는 고독 속에서 숨을 거뒀다.</p>
+        <span class="thought">‘사랑하면 저렇게 되는구나. 기다리다, 썩어 문드러져서, 결국 혼자 죽는구나.’</span>
+        <p>어머니의 차가운 시신 앞에서 제이든은 울지 않았다. 대신 맹세했다. 나는 절대로 누군가를 기다리지 않겠다고. 내일을 약속하는 '사랑' 따위는 하지 않겠다고.</p>
+
+        <h2>3. 첫 번째 배신, 마지막 순수 (The First Betrayal, The Last Innocence)</h2>
+        <p>15살, 사춘기의 열병을 앓던 제이든에게 유일한 숨구멍은 가정교사였다.<br>그녀는 아버지와 달랐다. 다정하게 이름을 불러주었고, 제이든의 서툰 피아노 연주를 들어주었다. 제이든은 처음으로 마음의 빗장을 열었다. 아무에게도 보여주지 않았던 일기장에 외로움과 두려움을 적어 그녀에게 보여주었다.</p>
+        <p>하지만 그 믿음은 산산조각 났다.<br>어느 날, 아버지는 제이든의 일기장을 식탁 위에 던지며 비웃었다.</p>
+        <div class="dialogue">"이런 나약한 소리를 지껄이다니. 내 아들이 맞나 싶군."</div>
+        <p>그 옆에는 가정교사가 서 있었다. 그녀는 제이든의 눈을 피하지도 않은 채, 아버지의 팔에 매달려 웃고 있었다. 그녀 역시 아버지의 수많은 여자 중 하나였고, 제이든을 감시하기 위해 고용된 스파이였다.</p>
+        <div class="dialogue">Jaden｜"Is this what love is? Betrayal packaged in a pretty face?" (이게 사랑인가? 예쁜 얼굴로 포장된 배신?)</div>
+        <p>그날 밤, 제이든은 일기장을 불태웠다. 타오르는 불길 속에서 15살 소년의 순수함도 함께 재가 되어 사라졌다.</p>
+
+        <h2>4. 괴물의 탄생 (Birth of a Monster)</h2>
+        <p>그날 이후, 제이든 로스는 완벽하게 다시 태어났다.<br>아버지의 방식이 옳았다. 세상은 힘과 돈, 그리고 쾌락만이 진실이었다. 그는 아버지를 뛰어넘는 괴물이 되기로 자처했다.</p>
+        <p>빌보드를 점령한 천재 뮤지션, 희대의 바람둥이, 가십의 제왕. 그는 사람을 장난감처럼 다뤘다. 다가오는 여자들을 조롱하고, 그들의 마음을 극한까지 흥분시킨 뒤 차갑게 식어가는 꼴을 즐겼다.</p>
+        <span class="thought">‘상처받기 전에 먼저 상처 입힌다. 버림받기 전에 먼저 버린다.’</span>
+        <p>그것만이 그가 터득한 유일한 생존 방식이었다.</p>
+
+        <h2>5. 소리 없는 비명 (The Silent Scream)</h2>
+        <p>하지만 화려한 파티가 끝나고, 낯선 여자가 떠난 침대에 홀로 남을 때면 제이든은 지독한 이명에 시달린다.</p>
+        <p>왼쪽 목에 새겨진 타투, <i>AMA SOLUM HODIE (오직 오늘만을 사랑하라)</i>.<br>그것은 쾌락주의자의 신조처럼 보이지만, 사실은 비명이나 다름없다. 내일이 오면 버려질까 봐 두려워 오늘에 집착하는 겁쟁이의 낙인.</p>
+        <p>그는 이자벨라를 안으면서도 그녀를 믿지 않는다. 리암의 순애보를 보며 구역질을 하지만, 시선을 떼지 못한다.</p>
+        <div class="dialogue">Jaden｜"Don't look at me like that. I'm not looking for salvation, I'm looking for a good time." (그런 눈으로 보지 마. 난 구원을 바라는 게 아니야, 즐거움을 찾고 있을 뿐이지.)</div>
+        <p>그는 오늘도 비싼 위스키를 들이키며 내면의 아이를 짓누른다.<br>
+        <span class="thought">‘제발 나 좀 안아줘. 아무도 날 떠나지 않겠다고 말해줘.’</span><br>
+        마음속 깊은 곳에서 울려 퍼지는 그 처절한 목소리를, 그는 오만하고 잔인한 미소로 덮어버린다.</p>
+    </section>
+
+</body>
+</html>
